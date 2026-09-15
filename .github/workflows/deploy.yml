@@ -75,6 +75,10 @@ jobs:
           # arbitrario e non deve finire dentro la riga di comando
           MESSAGGIO: ${{ github.event.head_commit.message }}
         run: |
+          # Un a capo o uno spazio incollato per sbaglio dentro il segreto
+          # rende il token illeggibile e Netlify risponde 403: li togliamo.
+          export NETLIFY_AUTH_TOKEN="$(printf '%s' "$NETLIFY_AUTH_TOKEN" | tr -d '[:space:]')"
+          export NETLIFY_SITE_ID="$(printf '%s' "$NETLIFY_SITE_ID" | tr -d '[:space:]')"
           npx --yes netlify-cli@27 deploy \
             --prod \
             --dir=_site \
