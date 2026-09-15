@@ -32,13 +32,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Scarica il repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Prepara Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
+
+      - name: Controlla che i segreti ci siano
+        env:
+          TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          SITE: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          mancanti=""
+          [ -n "$TOKEN" ] || mancanti="$mancanti NETLIFY_AUTH_TOKEN"
+          [ -n "$SITE" ]  || mancanti="$mancanti NETLIFY_SITE_ID"
+          if [ -n "$mancanti" ]; then
+            echo "Segreti mancanti o vuoti:$mancanti"
+            echo "Vanno creati in Settings -> Secrets and variables -> Actions"
+            echo "-> New repository secret (non Environment secret)."
+            exit 1
+          fi
+          echo "Segreti presenti."
 
       - name: Installa le dipendenze
         run: npm ci
