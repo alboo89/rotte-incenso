@@ -1,5 +1,14 @@
 const fs = require("node:fs");
 const path = require("node:path");
+const markdownIt = require("markdown-it");
+const viaggi = require("./lib/viaggi.js");
+
+// Testi scritti nel CMS: niente HTML e niente immagini (le foto hanno i loro campi,
+// e una da un altro sito farebbe partire richieste a terzi). I titoli diventano
+// tutti h3, cosi' l'h1 della pagina resta uno solo.
+const md = markdownIt({ html: false }).disable("image");
+md.renderer.rules.heading_open = () => "<h3>";
+md.renderer.rules.heading_close = () => "</h3>\n";
 
 const escAttr = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
@@ -58,6 +67,26 @@ module.exports = function (eleventyConfig) {
     return api.getFilteredByGlob("src/destinazioni/*.md")
       .sort((a, b) => (a.data.ordine || 99) - (b.data.ordine || 99));
   });
+
+  // Viaggi di gruppo: le bozze compaiono solo con ANTEPRIMA=1. Chi e' ancora in
+  // preparazione sta nell'elenco ma non ha una pagina sua (collezioni "Pagine").
+  const raccolta = (nome, ...filtri) =>
+    eleventyConfig.addCollection(nome, (api) =>
+      api.getFilteredByGlob("src/viaggi/*.md")
+        .filter((v) => viaggi.visibile(v) && filtri.every((f) => f(v)))
+        .sort(viaggi.perOrdine));
+  raccolta("viaggi");
+  raccolta("viaggiEn", viaggi.haInglese);
+  raccolta("viaggiPagine", viaggi.haPagina);
+  raccolta("viaggiPagineEn", viaggi.haPagina, viaggi.haInglese);
+
+  eleventyConfig.addWatchTarget("./lib/");
+  eleventyConfig.addFilter("vista", viaggi.vista);
+  eleventyConfig.addFilter("md", (s) => md.render(String(s ?? "")));
+  eleventyConfig.addFilter("righe", (s) =>
+    String(s ?? "").split(/\r?\n/).map((r) => r.trim()).filter(Boolean));
+  // Valore da scrivere dentro uno <script>: "<" codificato, cosi' non puo' chiuderlo
+  eleventyConfig.addFilter("json", (v) => JSON.stringify(v ?? null).replace(/</g, "\\u003c"));
 
   return {
     dir: { input: "src", includes: "_includes", data: "_data", output: "_site" },
