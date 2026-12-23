@@ -42,7 +42,37 @@
     "privacy_url": "/privacy.html",
     "cookie_url": "/cookie-policy.html",
     "credito": "Sito disegnato da Alberto Piras",
-    "contatti_url": "/contatti.html"
+    "contatti_url": "/contatti.html",
+    "viaggi": {
+      "stati": {
+        "aperto": "Programma disponibile",
+        "in_preparazione": "In preparazione",
+        "completo": "Al completo"
+      },
+      "bozza": "Bozza",
+      "scopri": "Scopri il viaggio",
+      "avvisami": "Avvisami",
+      "nessuno": "Al momento non ci sono partenze in programma. Scrivimi: ti avviso appena esce il prossimo viaggio.",
+      "scrivimi": "Scrivimi",
+      "quando": "Quando",
+      "durata": "Durata",
+      "gruppo": "Gruppo",
+      "quota": "Quota",
+      "quota_su_richiesta": "Quota su richiesta",
+      "racconto": "Cosa aspettarti",
+      "interessa": "Ti interessa questo viaggio?",
+      "interessa_testo": "Scrivimi per avere tutte le informazioni, senza impegno.",
+      "completo_testo": "I posti sono finiti. Scrivimi: ti avviso se se ne libera uno.",
+      "richiedi": "Richiedi informazioni",
+      "programma": "Il viaggio nel dettaglio",
+      "itinerario": "Itinerario",
+      "comprende": "La quota comprende",
+      "non_comprende": "La quota non comprende",
+      "organizzatore": "Organizzazione e condizioni",
+      "galleria": "Galleria",
+      "tutti": "Tutti i viaggi di gruppo",
+      "richiesta_per": "Richiesta per:"
+    }
   },
   "en": {
     "nav": [
@@ -87,6 +117,36 @@
     "privacy_url": "/en/privacy.html",
     "cookie_url": "/en/cookie-policy.html",
     "credito": "Website designed by Alberto Piras",
-    "contatti_url": "/en/contact.html"
+    "contatti_url": "/en/contact.html",
+    "viaggi": {
+      "stati": {
+        "aperto": "Programme available",
+        "in_preparazione": "Coming soon",
+        "completo": "Fully booked"
+      },
+      "bozza": "Draft",
+      "scopri": "Discover the trip",
+      "avvisami": "Keep me posted",
+      "nessuno": "There are no departures scheduled right now. Write to me and I’ll let you know when the next trip is out.",
+      "scrivimi": "Write to me",
+      "quando": "When",
+      "durata": "Length",
+      "gruppo": "Group",
+      "quota": "Price",
+      "quota_su_richiesta": "Price on request",
+      "racconto": "What to expect",
+      "interessa": "Interested in this trip?",
+      "interessa_testo": "Write to me for all the details, with no obligation.",
+      "completo_testo": "All places are taken. Write to me and I’ll let you know if one becomes available.",
+      "richiedi": "Request information",
+      "programma": "The trip in detail",
+      "itinerario": "Itinerary",
+      "comprende": "What’s included",
+      "non_comprende": "What’s not included",
+      "organizzatore": "Organiser and conditions",
+      "galleria": "Gallery",
+      "tutti": "All group trips",
+      "richiesta_per": "Request for:"
+    }
   }
 }

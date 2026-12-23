@@ -31,6 +31,12 @@
 {%- if s.prezzo and s.prezzo | trim %}
 <p class="font-label text-label uppercase tracking-wider text-primary">{{ s.prezzo }}</p>
 {%- endif %}
+{%- if s.link and s.link_testo %}
+<a class="mt-md inline-flex items-center justify-center gap-xs bg-primary text-on-primary px-md py-sm rounded font-label text-label uppercase tracking-wider hover:bg-olive-dark transition-colors" href="{{ s.link }}">
+{{ s.link_testo }}
+<span aria-hidden="true" class="material-symbols-outlined icon-sm">arrow_forward</span>
+</a>
+{%- endif %}
 </div>
 {%- endfor %}
 </div>

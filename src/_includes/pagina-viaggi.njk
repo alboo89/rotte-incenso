@@ -1,0 +1,50 @@
+{%- set tv = ui[lang].viaggi -%}
+{%- set elenco = collections.viaggi if lang == 'it' else collections.viaggiEn -%}
+<section class="bg-base py-xl text-center px-sm pt-40">
+<div class="max-w-3xl mx-auto">
+<h1 class="font-h1 text-h1 text-on-surface mb-md">{{ pagina_viaggi[lang].titolo }}</h1>
+<p class="font-body text-body-lg text-on-surface-variant max-w-2xl mx-auto">{{ pagina_viaggi[lang].intro }}</p>
+</div>
+</section>
+<section class="bg-base pb-xl px-sm md:px-lg">
+{%- if elenco.length %}
+<div class="max-w-5xl mx-auto border-t border-light-border">
+{%- for viaggio in elenco %}
+{%- set v = viaggio | vista(lang) %}
+<details class="group border-b border-light-border">
+<summary class="list-none [&::-webkit-details-marker]:hidden cursor-pointer flex flex-col sm:flex-row sm:items-center gap-sm sm:gap-md py-md hover:bg-alt transition-colors">
+<div class="relative w-full h-40 sm:w-40 sm:h-28 shrink-0 rounded-xl overflow-hidden bg-sand">
+{% foto v.foto, "", { classe: "absolute inset-0 w-full h-full object-cover", sizes: "(min-width: 640px) 200px, 100vw" } %}
+</div>
+<div class="flex-1 min-w-0 flex items-center gap-sm sm:pr-sm">
+<div class="flex-1 min-w-0">
+{%- if v.periodo %}
+<p class="font-body text-body-sm text-on-surface-variant mb-1">{{ v.periodo }}</p>
+{%- endif %}
+<h2 class="font-h3 text-h3 text-on-surface break-words">{{ v.titolo }}</h2>
+<p class="flex flex-wrap gap-xs mt-xs">
+{% include "stato-viaggio.njk" %}
+</p>
+</div>
+<span aria-hidden="true" class="material-symbols-outlined text-primary transition-transform duration-300 shrink-0 group-open:rotate-180">expand_more</span>
+</div>
+</summary>
+<div class="pb-lg sm:pl-[184px] sm:pr-lg">
+{%- if v.anteprima %}
+<p class="font-body text-body text-on-surface-variant max-w-2xl mb-md whitespace-pre-line">{{ v.anteprima }}</p>
+{%- endif %}
+<a class="inline-flex items-center justify-center gap-xs bg-primary text-on-primary px-md py-sm rounded font-label text-label uppercase tracking-wider hover:bg-olive-dark transition-colors" href="{% if v.ha_pagina %}{{ v.url }}{% else %}{{ ui[lang].contatti_url }}?viaggio={{ v.slug }}{% endif %}">
+{{ tv.scopri if v.ha_pagina else tv.avvisami }}<span class="sr-only">: {{ v.titolo }}</span>
+<span aria-hidden="true" class="material-symbols-outlined icon-sm">arrow_forward</span>
+</a>
+</div>
+</details>
+{%- endfor %}
+</div>
+{%- else %}
+<div class="max-w-2xl mx-auto bg-alt rounded-xl p-lg text-center">
+<p class="font-body text-body text-on-surface-variant mb-md">{{ tv.nessuno }}</p>
+<a class="inline-flex items-center justify-center bg-primary text-on-primary px-md py-sm rounded font-label text-label uppercase tracking-wider hover:bg-olive-dark transition-colors" href="{{ ui[lang].contatti_url }}">{{ tv.scrivimi }}</a>
+</div>
+{%- endif %}
+</section>

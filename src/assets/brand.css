@@ -83,6 +83,8 @@ a:focus-visible, button:focus-visible {
   outline-offset: 3px;
   border-radius: 2px;
 }
+/* Fisarmoniche: l'anello sta dentro, altrimenti il riquadro arrotondato lo taglia */
+summary:focus-visible { outline: 2px solid #516442; outline-offset: -2px; }
 .bg-primary a:focus-visible, footer a:focus-visible, footer button:focus-visible {
   outline-color: #FAF8F4;
 }

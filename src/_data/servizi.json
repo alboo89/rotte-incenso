@@ -35,7 +35,9 @@
         "Accompagnatore esperto: una figura di riferimento che accompagnerà il gruppo e ne seguirà il viaggio.",
         "Piccoli gruppi da 6 a 10 persone: per favorire la condivisione e vivere il viaggio in modo più piacevole e coinvolgente."
       ],
-      "prezzo": "Prezzo definito: una quota di partecipazione chiara, con servizi e inclusioni specificati prima della partenza."
+      "prezzo": "Prezzo definito: una quota di partecipazione chiara, con servizi e inclusioni specificati prima della partenza.",
+      "link": "/viaggi-di-gruppo.html",
+      "link_testo": "Vedi i viaggi in programma"
     }
   ]
 }
