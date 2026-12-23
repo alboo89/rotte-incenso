@@ -16,7 +16,10 @@
 <span class="material-symbols-outlined text-primary icon-lg">{{ s.icona }}</span>
 </div>
 <h2 class="font-h3 text-h3 text-on-surface mb-sm">{{ s.titolo }}</h2>
+{%- if s.testo and s.testo | trim %}
 <p class="font-body text-body text-on-surface-variant mb-md">{{ s.testo }}</p>
+{%- endif %}
+{%- if s.punti and s.punti.length %}
 <ul class="space-y-2 mb-md flex-grow">
 {%- for punto in s.punti %}
 <li class="flex items-center gap-xs font-body text-body-sm text-on-surface-variant">
@@ -24,7 +27,10 @@
 </li>
 {%- endfor %}
 </ul>
+{%- endif %}
+{%- if s.prezzo and s.prezzo | trim %}
 <p class="font-label text-label uppercase tracking-wider text-primary">{{ s.prezzo }}</p>
+{%- endif %}
 </div>
 {%- endfor %}
 </div>

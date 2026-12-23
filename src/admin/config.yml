@@ -529,6 +529,8 @@ collections:
       - name: testo
         label: Descrizione
         widget: text
+        required: false
+        hint: Se lo lasci vuoto, sul sito non compare
       - name: punti
         label: Punti elenco
         widget: list
@@ -536,9 +538,13 @@ collections:
           name: p
           label: Punto
           widget: text
+        required: false
+        hint: Se lo lasci vuoto, sul sito non compare
       - name: prezzo
         label: Prezzo
         widget: string
+        required: false
+        hint: Se lo lasci vuoto, sul sito non compare
   - name: servizi_en
     label: Servizi (English)
     file: src/_data/servizi_en.json
@@ -566,6 +572,8 @@ collections:
       - name: testo
         label: Description
         widget: text
+        required: false
+        hint: If left empty, it is hidden on the site
       - name: punti
         label: Bullet points
         widget: list
@@ -573,9 +581,13 @@ collections:
           name: p
           label: Point
           widget: text
+        required: false
+        hint: If left empty, it is hidden on the site
       - name: prezzo
         label: Price
         widget: string
+        required: false
+        hint: If left empty, it is hidden on the site
 - name: contatti
   label: Contatti
   files:
