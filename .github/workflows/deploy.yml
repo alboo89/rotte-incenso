@@ -1,35 +1,51 @@
 # =====================================================================
 # Build e pubblicazione del sito Rotte d'incenso.
 #
+#   push su main (anche i salvataggi di Laura)      -> ANTEPRIMA, 0 crediti
+#   «Publish Changes» nel backoffice                -> PRODUZIONE, 15 crediti
+#   Actions -> «Pubblica il sito» -> Run workflow   -> PRODUZIONE, 15 crediti
+#
+# Anteprima: https://anteprima--super-sorbet-8fbfa0.netlify.app
+#
 # Il sito viene compilato QUI (GitHub Actions, illimitato sui repository
-# pubblici) e caricato su Netlify già pronto. Netlify non accende la sua
-# buildbot, quindi questo deploy non consuma i minuti di build del piano.
+# pubblici) e caricato su Netlify già pronto. Sul piano Free ogni deploy di
+# produzione costa comunque 15 crediti sui 300 mensili: a crediti finiti il
+# sito va in pausa. Per questo un push NON deve mai pubblicare in produzione.
 #
 # Perché funzioni servono due segreti del repository
 # (Settings -> Secrets and variables -> Actions):
 #   NETLIFY_AUTH_TOKEN  token personale creato su Netlify
 #   NETLIFY_SITE_ID     ID del sito (Netlify -> Project configuration)
-# e le build automatiche di Netlify vanno disattivate, altrimenti
-# ripartirebbero in parallelo consumando minuti.
+# e le build automatiche di Netlify vanno disattivate, altrimenti ogni push
+# pubblicherebbe in produzione per conto suo.
 # =====================================================================
 name: Pubblica il sito
+run-name: ${{ github.event_name == 'push' && 'Anteprima' || 'Pubblicazione' }}
 
 on:
   push:
     branches: [main]
-  workflow_dispatch: # permette di ripubblicare a mano dalla tab Actions
+  repository_dispatch: # pulsante «Publish Changes» di Sveltia CMS
+    types: [sveltia-cms-publish]
+  workflow_dispatch: # pubblicazione a mano dalla tab Actions
 
-# Laura può salvare più modifiche di fila dal CMS: teniamo solo l'ultima.
+# Gruppi separati: un salvataggio non annulla mai una pubblicazione in corso.
+# Fra le anteprime vale solo l'ultima; le pubblicazioni non si interrompono.
 concurrency:
-  group: deploy-produzione
-  cancel-in-progress: true
+  group: ${{ github.event_name == 'push' && 'deploy-anteprima' || 'deploy-produzione' }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 permissions:
   contents: read
 
 jobs:
   pubblica:
+    # In produzione va solo il ramo main, anche lanciando il workflow a mano.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    env:
+      # Produzione solo per questi due eventi; qualunque altro è anteprima.
+      ANTEPRIMA: ${{ (github.event_name == 'repository_dispatch' || github.event_name == 'workflow_dispatch') && '0' || '1' }}
     steps:
       - name: Scarica il repository
         uses: actions/checkout@v5
@@ -66,20 +82,33 @@ jobs:
         run: |
           test -s _site/index.html || { echo "Build fallita: manca _site/index.html"; exit 1; }
           test -s _site/assets/tailwind.css || { echo "Build fallita: manca il CSS"; exit 1; }
+          if [ "$ANTEPRIMA" = "0" ]; then
+            ! grep -rq "Anteprima: non ancora pubblicato" _site --include='*.html' \
+              || { echo "Build di anteprima diretta in produzione: mi fermo."; exit 1; }
+          else
+            grep -q "Anteprima: non ancora pubblicato" _site/index.html \
+              || { echo "Manca la fascia di anteprima: mi fermo."; exit 1; }
+          fi
 
-      - name: Pubblica su Netlify
+      - name: Carica su Netlify
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
           # via variabile d'ambiente: il messaggio di commit è testo
           # arbitrario e non deve finire dentro la riga di comando
+          # (c'è solo nei push: per gli altri eventi si usa il testo di riserva)
           MESSAGGIO: ${{ github.event.head_commit.message }}
+          EVENTO: ${{ github.event_name }}
         run: |
           # Un a capo o uno spazio incollato per sbaglio dentro il segreto
           # rende il token illeggibile e Netlify risponde 403: li togliamo.
           export NETLIFY_AUTH_TOKEN="$(printf '%s' "$NETLIFY_AUTH_TOKEN" | tr -d '[:space:]')"
           export NETLIFY_SITE_ID="$(printf '%s' "$NETLIFY_SITE_ID" | tr -d '[:space:]')"
-          npx --yes netlify-cli@27 deploy \
-            --prod \
-            --dir=_site \
-            --message "${MESSAGGIO:-Pubblicazione manuale}"
+          # --no-build: il sito è già compilato, la CLI non deve rifarlo.
+          if [ "$ANTEPRIMA" = "0" ]; then
+            npx --yes netlify-cli@27 deploy --no-build --dir=_site --prod \
+              --message "Pubblicazione ($EVENTO)"
+          else
+            npx --yes netlify-cli@27 deploy --no-build --dir=_site --alias=anteprima \
+              --message "${MESSAGGIO:-Anteprima}"
+          fi

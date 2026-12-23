@@ -41,12 +41,28 @@ npm run build      genera il sito in _site/
 
 ## Pubblicazione
 
+| Azione | Risultato | Crediti Netlify |
+|---|---|---|
+| Laura salva dal CMS, o push su `main` | si aggiorna l'**anteprima** | 0 |
+| «Publish Changes» nel backoffice, o workflow lanciato a mano | si aggiorna il **sito vero** | 15 |
+
+Anteprima, a indirizzo fisso: https://anteprima--super-sorbet-8fbfa0.netlify.app
+È raggiungibile da chiunque abbia il link: niente dati riservati nelle bozze.
+
 Il sito **non viene compilato da Netlify**: lo compila GitHub Actions
-(`.github/workflows/deploy.yml`) e poi carica su Netlify la cartella `_site` già
-pronta. Netlify si limita a servirla, quindi non consuma minuti di build — che sul
-piano gratuito sono 300 al mese ed erano il collo di bottiglia, visto che ogni
-salvataggio di Laura dal CMS ne bruciava una fetta. Actions è invece illimitato
-sui repository pubblici.
+(`.github/workflows/deploy.yml`), illimitato sui repository pubblici, e poi carica su
+Netlify la cartella `_site` già pronta. I deploy di produzione costano comunque: sul
+piano Free sono 15 crediti l'uno su 300 al mese, e a crediti finiti il sito va in
+pausa. Conviene quindi raccogliere più modifiche e pubblicarle insieme.
+
+Il pulsante «Publish Changes» compare perché in `src/admin/config.yml` è definito
+`skip_ci: false`. Non metterlo a `true`: fermerebbe anche l'anteprima.
+
+Per pubblicare a mano: tab Actions → «Pubblica il sito» → Run workflow (ramo `main`),
+oppure `gh workflow run deploy.yml --ref main`.
+
+La build di anteprima si prova in locale con `ANTEPRIMA=1 npm run build`: aggiunge la
+fascia «Anteprima: non ancora pubblicato» e disattiva il modulo contatti.
 
 Perché funzioni servono, una tantum:
 
@@ -55,12 +71,8 @@ Perché funzioni servono, una tantum:
 2. Su GitHub, Settings → Secrets and variables → Actions, due segreti:
    `NETLIFY_AUTH_TOKEN` e `NETLIFY_SITE_ID`.
 3. Sempre su Netlify, **disattivare le build automatiche** (Project configuration →
-   Build & deploy → Stop builds): altrimenti partono in parallelo e consumano minuti
-   per un lavoro che è già stato fatto.
-
-Da lì in poi ogni push su `main` — anche quelli generati dai salvataggi di Laura —
-ricostruisce e ripubblica il sito da solo. Per ripubblicare a mano senza modifiche:
-tab Actions → «Pubblica il sito» → Run workflow.
+   Build & deploy → Stop builds): altrimenti ogni push pubblicherebbe in produzione
+   per conto suo, consumando crediti.
 
 ## Al lancio, da ricordare
 
@@ -139,4 +151,5 @@ si ferma invece di produrre un font incompleto.
 Tutti i testi delle quattro pagine in entrambe le lingue, le foto (caricamento
 diretto), le destinazioni (aggiunta/rimozione/riordino), le FAQ, le etichette e le
 fasce di budget del form, il numero e i messaggi WhatsApp, i testi della CTA e le
-descrizioni SEO. Ogni salvataggio ripubblica il sito da solo in un paio di minuti.
+descrizioni SEO. Ogni salvataggio aggiorna l'anteprima in un paio di minuti; il sito
+vero cambia solo con «Publish Changes».

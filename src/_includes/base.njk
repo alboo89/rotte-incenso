@@ -38,6 +38,9 @@
 </head>
 <body class="bg-background text-on-background font-body antialiased overflow-x-hidden">
 <header class="fixed top-0 w-full z-50 bg-base/80 backdrop-blur-md shadow-sm transition-all duration-300">
+{%- if modo_anteprima %}
+<p class="bg-secondary text-on-secondary font-body text-caption text-center px-sm py-1" lang="it">Anteprima: non ancora pubblicato</p>
+{%- endif %}
 <div class="flex justify-between items-center w-full px-sm md:px-lg py-3 max-w-container-max mx-auto">
 <a class="flex items-center gap-xs hover:opacity-80 transition-opacity" href="{{ t.nav[0][1] }}">
 <img alt="{{ sito.nome }}" class="h-11 w-auto" src="/assets/img/logo-icona.png" width="248" height="527"/>

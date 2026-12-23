@@ -4,6 +4,10 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/admin": "admin" });
   eleventyConfig.addPassthroughCopy({ "src/robots.txt": "robots.txt" });
 
+  // ANTEPRIMA=1 npm run build: fascia di avviso, noindex, modulo contatti spento.
+  // Si chiama modo_anteprima perche' "anteprima" e' un campo dei viaggi di gruppo.
+  eleventyConfig.addGlobalData("modo_anteprima", process.env.ANTEPRIMA === "1");
+
   // Le destinazioni ordinate per campo "ordine"
   eleventyConfig.addCollection("destinazioni", function (api) {
     return api.getFilteredByGlob("src/destinazioni/*.md")

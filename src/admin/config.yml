@@ -1,13 +1,19 @@
 # =====================================================================
 # Backoffice Rotte d'incenso (Sveltia CMS)
-# Laura entra su /admin/, modifica i campi e salva: il sito si
-# ripubblica da solo. I contenuti vivono come file nel repository.
+# Laura entra su /admin/, modifica i campi e salva: si aggiorna solo
+# l'anteprima. Il sito vero cambia quando clicca «Publish Changes».
+# I contenuti vivono come file nel repository.
+#
+# backend.skip_ci deve restare false: se manca, il pulsante «Publish
+# Changes» non compare; se è true, i salvataggi non aggiornano
+# nemmeno l'anteprima.
 # Generato programmaticamente: per modifiche strutturali conviene rigenerarlo.
 # =====================================================================
 backend:
   name: github
   repo: alboo89/rotte-incenso
   branch: main
+  skip_ci: false
 media_folder: src/assets/img
 public_folder: /assets/img
 locale: it

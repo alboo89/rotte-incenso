@@ -24,7 +24,8 @@ RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(RADICE)
 USCITA = 'docs/Guida-backoffice-Rotte-dincenso.pdf'
 CACHE_CODEPOINT = 'scripts/icone-codepoint.json'
-MESE = 'settembre 2026'
+MESE = 'dicembre 2026'
+ANTEPRIMA = 'anteprima--super-sorbet-8fbfa0.netlify.app'
 
 # ---------------------------------------------------------------- colori
 def rgb(hexstr):
@@ -315,11 +316,11 @@ def costruisci(g, icone):
     g.apri('Prima di cominciare', 'Come funziona, in breve')
     g.paragrafo('Il tuo sito non è un programma da installare: è un insieme di pagine già '
                 'pronte, pubblicate su internet. Il backoffice è una scrivania separata dove '
-                'modifichi i contenuti; quando salvi, il sito si ricostruisce da solo e dopo '
-                'un paio di minuti le modifiche sono online per tutti.', dopo=41)
-    g.banda([('1. Modifichi', 'dal backoffice, nei campi'),
-             ('2. Salvi', 'con un clic'),
-             ('3. È online', 'dopo 1-2 minuti')], dopo=25)
+                'modifichi i contenuti. Quando salvi si aggiorna l’anteprima, una copia di prova: '
+                'la guardi con calma e, se ti piace, pubblichi con un clic.', dopo=41)
+    g.banda([('1. Salvi', 'dal backoffice, con un clic'),
+             ('2. Guardi l’anteprima', 'dopo 2-3 minuti'),
+             ('3. Publish Changes', 'e il sito si aggiorna')], dopo=25)
     g.nota('Non puoi rompere il sito. Ogni salvataggio resta registrato e si può tornare '
            'indietro a una versione precedente in qualunque momento: se qualcosa non ti '
            'piace, si recupera.')
@@ -379,8 +380,14 @@ def costruisci(g, icone):
          'I campi hanno nomi in italiano che dicono cosa contengono: «Frase di apertura», '
          '«Titolo», «Paragrafi di apertura». Clicca dentro e scrivi.'),
         ('Salva',
-         'In alto trovi il pulsante di salvataggio. Dopo un paio di minuti la modifica è '
-         'online: ricarica il sito per vederla.'),
+         'In alto trovi il pulsante di salvataggio. Il sito vero non cambia ancora: puoi '
+         'salvare tutte le volte che vuoi.'),
+        ('Guarda l’anteprima',
+         f'Dopo due o tre minuti apri {ANTEPRIMA} e ricarica la pagina. La riconosci '
+         'dalla fascia «Anteprima: non ancora pubblicato». Tienila tra i preferiti.'),
+        ('Publish Changes',
+         'Quando tutto ti convince, clicca «Publish Changes» in alto nel backoffice: dopo '
+         'due o tre minuti le modifiche sono online per tutti.'),
     ])
     g.sezione('I paragrafi lunghi', prima=20)
     g.paragrafo('Il racconto della tua storia non è un blocco unico: è una lista di paragrafi '
@@ -407,11 +414,13 @@ def costruisci(g, icone):
         ('Clicca sul campo dell’immagine',
          'Trovi l’anteprima di quella attuale e un pulsante per scegliere un file nuovo.'),
         ('Carica dal computer',
-         'Trascina il file o selezionalo. Resta salvato nel sito: non serve nient’altro.'),
+         'Trascina il file o selezionalo.'),
         ('Scrivi la descrizione',
          'Sotto ogni immagine c’è un campo «Descrizione foto». Serve a chi naviga con '
          'lettori vocali e ai motori di ricerca: descrivi in poche parole cosa si vede, per '
          'esempio «Donna che cammina in un mercato di spezie».'),
+        ('Salva, guarda, pubblica',
+         'Come per i testi: salva, guarda l’anteprima, poi «Publish Changes».'),
     ])
     g.sezione('Come preparare le foto', prima=20)
     g.elenco([
@@ -480,8 +489,8 @@ def costruisci(g, icone):
     g.sezione('Se qualcosa va storto', prima=16, dopo=26)
     for domanda, risposta in [
         ('Ho salvato e non vedo la modifica sul sito',
-         'Aspetta due o tre minuti e ricarica la pagina con un ricaricamento forzato '
-         '(Cmd+Shift+R su Mac). Il sito si ricostruisce ogni volta: non è immediato.'),
+         'Salvare aggiorna solo l’anteprima: per il sito serve «Publish Changes». Se l’hai '
+         'già cliccato, aspetta due o tre minuti e ricarica con Cmd+Shift+R.'),
         ('Ho cancellato un testo per sbaglio',
          'Nulla è perduto: ogni versione resta registrata. Scrivi ad Alberto indicando cosa '
          'e quando, si recupera.'),
