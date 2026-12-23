@@ -51,6 +51,15 @@
 <div class="bg-surface-container-lowest rounded-xl p-sm md:p-xl shadow-sm border border-light-border">
 <h3 class="font-h3 text-h3 text-primary mb-8">{{ c.form_titolo }}</h3>
 {#- In anteprima il modulo non ha né indirizzo né chiave: non può inviare nulla #}
+{#- Arrivando da un viaggio di gruppo (?viaggio=slug) brand.js mostra il titolo,
+    preso da questo elenco e mai dall'indirizzo #}
+{%- set elenco = collections.viaggi if lang == 'it' else collections.viaggiEn %}
+{%- if elenco.length %}
+<script id="viaggi-richiedibili" type="application/json">[
+{%- for viaggio in elenco %}{% set v = viaggio | vista(lang) %}{{ [v.slug, v.titolo] | json | safe }}{% if not loop.last %},{% endif %}{% endfor -%}
+]</script>
+<p class="hidden bg-sand rounded-xl p-sm mb-md font-body text-body text-on-surface" id="viaggio-scelto">{{ ui[lang].viaggi.richiesta_per }} <strong class="font-semibold"></strong></p>
+{%- endif %}
 <form {% if not modo_anteprima %}action="https://api.web3forms.com/submit" {% endif %}class="space-y-6" method="POST">
 {%- if not modo_anteprima %}
 <input name="access_key" type="hidden" value="{{ sito.web3forms_key }}"/>
@@ -77,7 +86,7 @@
 <input class="w-full bg-base border-light-border rounded focus:ring-primary focus:border-primary font-body text-body py-3 px-4 shadow-sm" id="partecipanti" max="30" min="1" name="numero_partecipanti" required type="number"/>
 </div>
 </div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6" data-solo-su-misura>
 <div>
 <label class="block font-label text-label text-on-surface-variant uppercase mb-2" for="style">{{ e.stile }}</label>
 <select class="w-full bg-base border-light-border rounded focus:ring-primary focus:border-primary font-body text-body py-3 px-4 shadow-sm" id="style" name="stile_di_viaggio" required>
@@ -97,7 +106,7 @@
 </select>
 </div>
 </div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6" data-solo-su-misura>
 <div>
 <label class="block font-label text-label text-on-surface-variant uppercase mb-2" for="destination">{{ e.destinazione }}</label>
 <input class="w-full bg-base border-light-border rounded focus:ring-primary focus:border-primary font-body text-body py-3 px-4 shadow-sm" id="destination" name="destinazione" placeholder="{{ e.placeholder_destinazione }}" type="text"/>

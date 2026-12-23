@@ -124,3 +124,38 @@ function toggleFaq(i) {
   btn.setAttribute("aria-expanded", aperto ? "true" : "false");
   icon.classList.toggle("rotate-180");
 }
+
+
+/* =========================================================================
+   Contatti: richiesta per un viaggio di gruppo (?viaggio=slug)
+   Il titolo viene dall'elenco scritto nella pagina: uno slug sconosciuto si
+   ignora e il modulo resta quello di sempre.
+   ========================================================================= */
+document.addEventListener("DOMContentLoaded", function () {
+  var dati = document.getElementById("viaggi-richiedibili");
+  var avviso = document.getElementById("viaggio-scelto");
+  if (!dati || !avviso) return;
+
+  var slug = new URLSearchParams(window.location.search).get("viaggio");
+  var viaggio = JSON.parse(dati.textContent).filter(function (v) { return v[0] === slug; })[0];
+  if (!viaggio) return;
+  var titolo = viaggio[1];
+
+  avviso.querySelector("strong").textContent = titolo;
+  avviso.classList.remove("hidden");
+
+  var form = document.querySelector("form");
+  var campo = document.createElement("input");
+  campo.type = "hidden";
+  campo.name = "viaggio";
+  campo.value = titolo;
+  form.appendChild(campo);
+  form.elements.subject.value += " — " + titolo;
+
+  /* Stile, budget, destinazione e durata qui non hanno senso. Vanno anche
+     disabilitati: due sono obbligatori e, nascosti, bloccherebbero l'invio. */
+  Array.prototype.forEach.call(form.querySelectorAll("[data-solo-su-misura]"), function (riga) {
+    riga.classList.add("hidden");
+    Array.prototype.forEach.call(riga.querySelectorAll("input, select"), function (c) { c.disabled = true; });
+  });
+});
