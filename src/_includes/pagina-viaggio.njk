@@ -1,0 +1,137 @@
+{%- macro fisarmonica(titolo) %}
+<details class="group border-b border-light-border last:border-b-0">
+<summary class="list-none [&::-webkit-details-marker]:hidden cursor-pointer flex justify-between items-center gap-sm py-md px-md md:px-lg hover:bg-cream transition-colors">
+<span class="font-h3 text-h4 text-on-background">{{ titolo }}</span>
+<span aria-hidden="true" class="material-symbols-outlined text-primary transition-transform duration-300 shrink-0 group-open:rotate-180">expand_more</span>
+</summary>
+<div class="px-md md:px-lg pb-md">{{ caller() }}</div>
+</details>
+{%- endmacro %}
+{%- macro voci(righe, icona) %}
+<ul class="space-y-xs">
+{%- for r in righe %}
+<li class="flex items-start gap-xs font-body text-body text-on-surface-variant">
+<span aria-hidden="true" class="material-symbols-outlined text-primary icon-sm mt-1">{{ icona }}</span><span>{{ r }}</span>
+</li>
+{%- endfor %}
+</ul>
+{%- endmacro %}
+{%- set tv = ui[lang].viaggi -%}
+{%- set v = viaggio | vista(lang) -%}
+{%- set richiesta = ui[lang].contatti_url + "?viaggio=" + v.slug -%}
+<section class="relative bg-olive-dark min-h-[440px] md:min-h-[560px] flex items-end overflow-hidden">
+{% foto v.foto, v.foto_alt, { classe: "absolute inset-0 w-full h-full object-cover", sizes: "100vw", apertura: true } %}
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/25"></div>
+<div class="relative w-full max-w-container-max mx-auto px-sm md:px-lg pt-40 pb-lg">
+<p class="flex flex-wrap gap-xs mb-sm">
+{% include "stato-viaggio.njk" %}
+</p>
+<h1 class="font-h1 text-h1 md:text-display text-white max-w-4xl break-words">{{ v.titolo }}</h1>
+{%- if v.sottotitolo %}
+<p class="font-quote text-h4 md:text-quote text-white italic max-w-3xl mt-xs">{{ v.sottotitolo }}</p>
+{%- endif %}
+</div>
+</section>
+
+<section class="bg-alt px-sm md:px-lg py-lg">
+<dl class="max-w-container-max mx-auto grid grid-cols-2 md:grid-flow-col md:auto-cols-fr md:grid-cols-none gap-md">
+{%- for voce in [["quando", v.periodo], ["durata", v.durata], ["gruppo", v.gruppo], ["quota", v.quota or tv.quota_su_richiesta]] %}
+{%- if voce[1] %}
+<div>
+<dt class="font-label text-label uppercase tracking-wider text-on-surface-variant mb-xs">{{ tv[voce[0]] }}</dt>
+<dd class="font-h4 text-h4 text-primary">{{ voce[1] }}</dd>
+</div>
+{%- endif %}
+{%- endfor %}
+</dl>
+</section>
+
+<section class="bg-base px-sm md:px-lg py-xl">
+<div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-12 gap-lg md:gap-xl">
+{%- if v.racconto %}
+<div class="md:col-span-7">
+<h2 class="font-h2 text-h2 text-primary mb-md">{{ tv.racconto }}</h2>
+<div class="testo-ricco prose-narrow font-body text-body text-on-surface-variant">{{ v.racconto | md | safe }}</div>
+</div>
+{%- endif %}
+<div class="md:col-span-5 space-y-md">
+{%- if v.mappa %}
+{% foto v.mappa, v.mappa_alt, { classe: "w-full h-auto rounded-xl", sizes: "(min-width: 768px) 560px, 100vw" } %}
+{%- endif %}
+<div class="bg-sand rounded-xl p-md md:p-lg">
+<h2 class="font-h3 text-h3 text-primary mb-xs">{{ tv.interessa }}</h2>
+<p class="font-body text-body text-on-surface-variant mb-md">{{ tv.completo_testo if v.stato == "completo" else tv.interessa_testo }}</p>
+<a class="inline-flex items-center justify-center gap-xs bg-primary text-on-primary px-md py-sm rounded font-label text-label uppercase tracking-wider hover:bg-olive-dark transition-colors" data-umami-event="viaggio_richiedi" href="{{ richiesta }}">
+{{ tv.richiedi }}
+<span aria-hidden="true" class="material-symbols-outlined icon-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+
+{%- set comprende = v.comprende | righe %}
+{%- set non_comprende = v.non_comprende | righe %}
+{%- if v.itinerario.length or comprende.length or non_comprende.length or v.sezioni.length %}
+<section class="bg-deep px-sm md:px-lg py-xl">
+<h2 class="font-h2 text-h2 text-on-background text-center mb-lg">{{ tv.programma }}</h2>
+<div class="max-w-[900px] mx-auto bg-white rounded-xl overflow-hidden shadow-sm">
+{%- if v.itinerario.length %}
+{% call fisarmonica(tv.itinerario) %}
+<ol class="space-y-md">
+{%- for g in v.itinerario %}
+<li class="border-l-2 border-terracotta pl-sm">
+{%- if g.giorno %}
+<p class="font-label text-label uppercase tracking-wider text-secondary mb-xs">{{ g.giorno }}</p>
+{%- endif %}
+{%- if g.titolo %}
+<h3 class="font-h4 text-h4 text-on-surface">{{ g.titolo }}</h3>
+{%- endif %}
+{%- if g.testo %}
+<div class="testo-ricco font-body text-body text-on-surface-variant mt-xs">{{ g.testo | md | safe }}</div>
+{%- endif %}
+</li>
+{%- endfor %}
+</ol>
+{% endcall %}
+{%- endif %}
+{%- if comprende.length %}
+{% call fisarmonica(tv.comprende) %}{{ voci(comprende, "check") }}{% endcall %}
+{%- endif %}
+{%- if non_comprende.length %}
+{% call fisarmonica(tv.non_comprende) %}{{ voci(non_comprende, "close") }}{% endcall %}
+{%- endif %}
+{%- for s in v.sezioni %}
+{% call fisarmonica(s.titolo) %}<div class="testo-ricco font-body text-body text-on-surface-variant">{{ s.testo | md | safe }}</div>{% endcall %}
+{%- endfor %}
+</div>
+</section>
+{%- endif %}
+
+{%- if v.note_organizzatore %}
+<section class="bg-base px-sm md:px-lg pt-xl">
+<div class="max-w-[900px] mx-auto border border-light-border rounded-xl p-md md:p-lg">
+<h2 class="font-h4 text-h4 text-primary mb-xs">{{ tv.organizzatore }}</h2>
+<div class="testo-ricco font-body text-body-sm text-on-surface-variant">{{ v.note_organizzatore | md | safe }}</div>
+</div>
+</section>
+{%- endif %}
+
+{%- if v.galleria.length %}
+<section class="bg-base px-sm md:px-lg pt-xl">
+<div class="max-w-container-max mx-auto">
+<h2 class="font-h2 text-h2 text-primary mb-md">{{ tv.galleria }}</h2>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-sm md:gap-md">
+{%- for g in v.galleria %}
+<div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-sand">
+{% foto g.foto, g.alt, { classe: "absolute inset-0 w-full h-full object-cover", sizes: "(min-width: 768px) 33vw, 50vw" } %}
+</div>
+{%- endfor %}
+</div>
+</div>
+</section>
+{%- endif %}
+
+<section class="bg-base px-sm py-xl text-center">
+<a class="inline-flex items-center gap-xs font-label text-label uppercase tracking-wider text-primary border-b-2 border-primary pb-1 hover:text-olive-dark transition-colors" href="{{ '/viaggi-di-gruppo.html' if lang == 'it' else '/en/group-trips.html' }}">{{ tv.tutti }}</a>
+</section>

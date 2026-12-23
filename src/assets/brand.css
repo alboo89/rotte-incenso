@@ -76,6 +76,14 @@ h1, h2, h3, h4, .font-display, .font-h1, .font-h2, .font-h3, .font-h4, .font-quo
 /* Larghezza di riga leggibile per i blocchi di testo lungo */
 .prose-narrow { max-width: 68ch; }
 
+/* Testi in markdown dei viaggi di gruppo: Tailwind azzera elenchi e margini */
+.testo-ricco > * + * { margin-top: 1em; }
+.testo-ricco ul { list-style: disc; padding-left: 1.25em; }
+.testo-ricco ol { list-style: decimal; padding-left: 1.25em; }
+.testo-ricco strong { font-weight: 600; }
+.testo-ricco a { text-decoration: underline; text-underline-offset: 2px; }
+.testo-ricco h3 { font-family: var(--serif); font-size: var(--t-h4); color: #516442; }
+
 /* Focus visibile per la navigazione da tastiera: prima esisteva solo nei campi
    del form. L'anello usa il verde primario e si vede su tutte le superfici. */
 a:focus-visible, button:focus-visible {
