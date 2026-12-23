@@ -152,6 +152,11 @@ document.addEventListener("DOMContentLoaded", function () {
   form.appendChild(campo);
   form.elements.subject.value += " — " + titolo;
 
+  /* Cambiando lingua la richiesta resta su questo viaggio */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-lingua]"), function (a) {
+    a.href += "?viaggio=" + encodeURIComponent(slug);
+  });
+
   /* Stile, budget, destinazione e durata qui non hanno senso. Vanno anche
      disabilitati: due sono obbligatori e, nascosti, bloccherebbero l'invio. */
   Array.prototype.forEach.call(form.querySelectorAll("[data-solo-su-misura]"), function (riga) {

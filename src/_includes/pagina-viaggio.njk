@@ -58,7 +58,7 @@
 {%- if v.mappa %}
 {% foto v.mappa, v.mappa_alt, { classe: "w-full h-auto rounded-xl", sizes: "(min-width: 768px) 560px, 100vw" } %}
 {%- endif %}
-<div class="bg-sand rounded-xl p-md md:p-lg">
+<div class="bg-sand rounded-xl p-md lg:p-lg">
 <h2 class="font-h3 text-h3 text-primary mb-xs">{{ tv.interessa }}</h2>
 <p class="font-body text-body text-on-surface-variant mb-md">{{ tv.completo_testo if v.stato == "completo" else tv.interessa_testo }}</p>
 <a class="inline-flex items-center justify-center gap-xs bg-primary text-on-primary px-md py-sm rounded font-label text-label uppercase tracking-wider hover:bg-olive-dark transition-colors" data-umami-event="viaggio_richiedi" href="{{ richiesta }}">

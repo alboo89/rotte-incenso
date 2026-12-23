@@ -1,6 +1,5 @@
-const fs = require("node:fs");
-const path = require("node:path");
 const markdownIt = require("markdown-it");
+const { fileLocale } = require("./lib/file-locale.js");
 const viaggi = require("./lib/viaggi.js");
 
 // Testi scritti nel CMS: niente HTML e niente immagini (le foto hanno i loro campi,
@@ -17,14 +16,6 @@ const RIDOTTE = {
   urlPath: "/assets/img/ridotte/",
   fixOrientation: true // le foto da telefono possono essere ruotate solo nei metadati
 };
-
-/* Percorso sotto src/ di un file indicato dal CMS, o null se non c'e'. */
-function fileLocale(src) {
-  let file = String(src);
-  try { file = decodeURI(file); } catch { /* un % nel nome: si usa cosi' com'e' */ }
-  file = path.join("src", file);
-  return file.startsWith(path.join("src", "assets") + path.sep) && fs.existsSync(file) ? file : null;
-}
 
 /* {% foto "/assets/img/x.jpg", "descrizione", { classe, sizes, apertura } %}
    Genera WebP + JPEG in tre larghezze (PNG al posto del JPEG se l'originale e'
@@ -98,7 +89,7 @@ module.exports = function (eleventyConfig) {
   // preparazione sta nell'elenco ma non ha una pagina sua (collezioni "Pagine").
   const raccolta = (nome, ...filtri) =>
     eleventyConfig.addCollection(nome, (api) =>
-      api.getFilteredByGlob("src/viaggi/*.md")
+      viaggi.conIndirizzo(api.getFilteredByGlob("src/viaggi/*.md"))
         .filter((v) => viaggi.visibile(v) && filtri.every((f) => f(v)))
         .sort(viaggi.perOrdine));
   raccolta("viaggi");

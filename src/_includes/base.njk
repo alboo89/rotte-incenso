@@ -60,7 +60,7 @@
 {%- endfor %}
 </nav>
 <div class="hidden lg:flex items-center space-x-sm">
-<a aria-label="{{ 'Switch to English' if lang == 'it' else 'Passa all’italiano' }}" class="font-label text-label text-on-surface-variant hover:text-primary transition-colors tracking-wider uppercase" href="{{ alt_url }}">
+<a aria-label="{{ 'Switch to English' if lang == 'it' else 'Passa all’italiano' }}" class="font-label text-label text-on-surface-variant hover:text-primary transition-colors tracking-wider uppercase" data-lingua href="{{ alt_url }}">
 {{ 'EN' if lang == 'it' else 'IT' }}
 </a>
 <a class="bg-primary text-on-primary px-sm py-xs rounded hover:bg-olive-dark transition-all duration-300 font-label text-label uppercase tracking-wider shadow-sm hover:-translate-y-0.5 hover:shadow-md" href="{{ t.contatti_url }}">{{ t.prenota }}</a>
@@ -76,7 +76,7 @@
 <a class="font-label text-label {% if attiva == voce[2] %}text-primary font-bold{% else %}text-on-surface-variant hover:text-primary transition-colors{% endif %} tracking-wider uppercase py-sm border-b border-light-border/50" href="{{ voce[1] }}">{{ voce[0] }}</a>
 {%- endif %}
 {%- endfor %}
-<a class="font-label text-label text-on-surface-variant tracking-wider uppercase py-sm border-b border-light-border/50" href="{{ alt_url }}">{{ 'English version' if lang == 'it' else 'Versione italiana' }}</a>
+<a class="font-label text-label text-on-surface-variant tracking-wider uppercase py-sm border-b border-light-border/50" data-lingua href="{{ alt_url }}">{{ 'English version' if lang == 'it' else 'Versione italiana' }}</a>
 <a class="my-md text-center bg-primary text-on-primary py-sm rounded font-label text-label uppercase tracking-wider" href="{{ t.contatti_url }}">{{ t.prenota }}</a>
 </nav>
 </div>

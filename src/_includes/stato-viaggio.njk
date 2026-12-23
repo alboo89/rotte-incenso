@@ -1,5 +1,5 @@
 {%- set colori = { aperto: "bg-primary text-on-primary", in_preparazione: "bg-sand text-on-surface-variant", completo: "bg-secondary text-on-secondary" } -%}
 <span class="{{ colori[v.stato] }} font-label text-label uppercase tracking-wider px-xs py-1 rounded">{{ ui[lang].viaggi.stati[v.stato] }}</span>
 {%- if v.bozza %}
-<span class="border border-secondary text-secondary font-label text-label uppercase tracking-wider px-xs py-1 rounded">{{ ui[lang].viaggi.bozza }}</span>
+<span class="bg-base border border-secondary text-secondary font-label text-label uppercase tracking-wider px-xs py-1 rounded">{{ ui[lang].viaggi.bozza }}</span>
 {%- endif %}
