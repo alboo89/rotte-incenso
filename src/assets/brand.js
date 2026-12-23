@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   /* Se si allarga la finestra oltre il breakpoint, il pannello va richiuso:
      altrimenti resta aperto e riappare tornando su mobile. */
-  var wide = window.matchMedia("(min-width: 768px)");
+  var wide = window.matchMedia("(min-width: 1024px)");
   var onChange = function (e) { if (e.matches) setOpen(false); };
   if (wide.addEventListener) wide.addEventListener("change", onChange);
   else wide.addListener(onChange);

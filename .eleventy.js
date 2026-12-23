@@ -12,6 +12,20 @@ md.renderer.rules.heading_close = () => "</h3>\n";
 
 const escAttr = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
+const RIDOTTE = {
+  outputDir: "_site/assets/img/ridotte/",
+  urlPath: "/assets/img/ridotte/",
+  fixOrientation: true // le foto da telefono possono essere ruotate solo nei metadati
+};
+
+/* Percorso sotto src/ di un file indicato dal CMS, o null se non c'e'. */
+function fileLocale(src) {
+  let file = String(src);
+  try { file = decodeURI(file); } catch { /* un % nel nome: si usa cosi' com'e' */ }
+  file = path.join("src", file);
+  return file.startsWith(path.join("src", "assets") + path.sep) && fs.existsSync(file) ? file : null;
+}
+
 /* {% foto "/assets/img/x.jpg", "descrizione", { classe, sizes, apertura } %}
    Genera WebP + JPEG in tre larghezze (PNG al posto del JPEG se l'originale e'
    PNG, per non perdere la trasparenza). "sizes" e' la larghezza a cui la foto
@@ -19,10 +33,8 @@ const escAttr = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&qu
    Se il file manca o non si puo' leggere, avvisa e la build prosegue. */
 async function foto(src, alt, { classe = "", sizes = "100vw", apertura = false } = {}) {
   if (!src) return "";
-  let file = String(src);
-  try { file = decodeURI(file); } catch { /* un % nel nome: si usa cosi' com'e' */ }
-  file = path.join("src", file);
-  if (!file.startsWith(path.join("src", "assets") + path.sep) || !fs.existsSync(file)) {
+  const file = fileLocale(src);
+  if (!file) {
     console.warn(`[foto] file mancante, foto saltata: ${src}`);
     return "";
   }
@@ -39,14 +51,27 @@ async function foto(src, alt, { classe = "", sizes = "100vw", apertura = false }
     const metadati = await Image(file, {
       widths: [640, 1200, 1920],
       formats: ["webp", /\.png$/i.test(file) ? "png" : "jpeg"],
-      outputDir: "_site/assets/img/ridotte/",
-      urlPath: "/assets/img/ridotte/",
-      fixOrientation: true // le foto da telefono possono essere ruotate solo nei metadati
+      ...RIDOTTE
     });
     return Image.generateHTML(metadati, attributi);
   } catch (errore) {
     console.warn(`[foto] non riesco a ridurre ${src}, uso l'originale: ${errore.message}`);
     return `<img src="${escAttr(src)}" alt="${escAttr(alt)}" class="${escAttr(classe)}" loading="${attributi.loading}"/>`;
+  }
+}
+
+/* Indirizzo della foto per le anteprime social: un JPEG da 1200 px, perche'
+   WhatsApp scarta le immagini pesanti. Senza foto, l'immagine generica. */
+async function fotoSocial(src) {
+  const generica = "/assets/img/og-image.png";
+  const file = src && fileLocale(src);
+  if (!file) return generica;
+  try {
+    const { default: Image } = await import("@11ty/eleventy-img");
+    const { jpeg } = await Image(file, { widths: [1200], formats: ["jpeg"], ...RIDOTTE });
+    return jpeg[0].url;
+  } catch {
+    return generica;
   }
 }
 
@@ -61,6 +86,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addGlobalData("modo_anteprima", process.env.ANTEPRIMA === "1");
 
   eleventyConfig.addAsyncShortcode("foto", foto);
+  eleventyConfig.addAsyncShortcode("foto_social", fotoSocial);
 
   // Le destinazioni ordinate per campo "ordine"
   eleventyConfig.addCollection("destinazioni", function (api) {

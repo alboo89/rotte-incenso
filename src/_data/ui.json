@@ -3,19 +3,28 @@
     "nav": [
       [
         "Home",
-        "/"
+        "/",
+        "home"
       ],
       [
         "Destinazioni",
-        "/destinazioni.html"
+        "/destinazioni.html",
+        "destinazioni"
+      ],
+      [
+        "Viaggi di Gruppo",
+        "/viaggi-di-gruppo.html",
+        "viaggi"
       ],
       [
         "Servizi",
-        "/servizi.html"
+        "/servizi.html",
+        "servizi"
       ],
       [
         "Contatti",
-        "/contatti.html"
+        "/contatti.html",
+        "contatti"
       ]
     ],
     "prenota": "Prenota una Consulenza",
@@ -32,25 +41,35 @@
     "preferenze": "Preferenze cookie",
     "privacy_url": "/privacy.html",
     "cookie_url": "/cookie-policy.html",
-    "credito": "Sito disegnato da Alberto Piras"
+    "credito": "Sito disegnato da Alberto Piras",
+    "contatti_url": "/contatti.html"
   },
   "en": {
     "nav": [
       [
         "Home",
-        "/en/"
+        "/en/",
+        "home"
       ],
       [
         "Destinations",
-        "/en/destinations.html"
+        "/en/destinations.html",
+        "destinazioni"
+      ],
+      [
+        "Group Trips",
+        "/en/group-trips.html",
+        "viaggi"
       ],
       [
         "Services",
-        "/en/services.html"
+        "/en/services.html",
+        "servizi"
       ],
       [
         "Contact",
-        "/en/contact.html"
+        "/en/contact.html",
+        "contatti"
       ]
     ],
     "prenota": "Book a Consultation",
@@ -67,6 +86,7 @@
     "preferenze": "Cookie preferences",
     "privacy_url": "/en/privacy.html",
     "cookie_url": "/en/cookie-policy.html",
-    "credito": "Website designed by Alberto Piras"
+    "credito": "Website designed by Alberto Piras",
+    "contatti_url": "/en/contact.html"
   }
 }

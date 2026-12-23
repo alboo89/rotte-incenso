@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 {%- set t = ui[lang] -%}
 {%- set loc = sito[lang] -%}
+{#- «Group Trips» compare solo quando almeno un viaggio e' tradotto -#}
+{%- set c_e_inglese = collections.viaggiEn.length > 0 -%}
+{%- set tradotta = not senza_traduzione and (attiva != 'viaggi' or c_e_inglese) -%}
 <html lang="{{ lang }}">
 <head>
 <meta charset="utf-8"/>
@@ -11,6 +14,7 @@
 <title>{{ titolo_seo or titolo_pagina }} — {{ sito.nome }}</title>
 <meta content="{{ descrizione or loc.descrizione_seo }}" name="description"/>
 <link href="{{ sito.url }}{{ page.url }}" rel="canonical"/>
+{%- if tradotta %}
 {%- if lang == 'it' %}
 <link href="{{ sito.url }}{{ page.url }}" hreflang="it" rel="alternate"/>
 <link href="{{ sito.url }}{{ alt_url }}" hreflang="en" rel="alternate"/>
@@ -20,17 +24,18 @@
 <link href="{{ sito.url }}{{ page.url }}" hreflang="en" rel="alternate"/>
 <link href="{{ sito.url }}{{ alt_url }}" hreflang="x-default" rel="alternate"/>
 {%- endif %}
+{%- endif %}
 <meta content="{{ titolo_seo or titolo_pagina }} — {{ sito.nome }}" property="og:title"/>
 <meta content="{{ descrizione or loc.descrizione_seo }}" property="og:description"/>
 <meta content="{{ sito.url }}{{ page.url }}" property="og:url"/>
-<meta content="{{ sito.url }}/assets/img/og-image.png" property="og:image"/>
+<meta content="{{ sito.url }}{% foto_social og_foto %}" property="og:image"/>
 <meta content="website" property="og:type"/>
 <link href="/assets/img/favicon.png" rel="icon" type="image/png"/>
 <link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon"/>
 <link href="/assets/fonts.css" rel="stylesheet"/>
 <link href="/assets/tailwind.css" rel="stylesheet"/>
 <link href="/assets/brand.css" rel="stylesheet"/>
-<script>window.SITO = { whatsappNumero: "{{ sito.whatsapp_numero }}", whatsappMessaggio: "{{ loc.whatsapp_messaggio }}" };</script>
+<script>window.SITO = { whatsappNumero: "{{ sito.whatsapp_numero }}", whatsappMessaggio: {{ (whatsapp_messaggio or loc.whatsapp_messaggio) | json | safe }} };</script>
 <script defer src="/assets/brand.js"></script>
 {%- if sito.umami_website_id %}
 {# Statistiche aggregate senza cookie (Umami): attive solo se l'ID è impostato nel CMS #}
@@ -47,28 +52,32 @@
 <img alt="{{ sito.nome }}" class="h-11 w-auto" src="/assets/img/logo-icona.png" width="248" height="527"/>
 <span class="wordmark">{{ sito.nome }}</span>
 </a>
-<nav class="hidden md:flex items-center space-x-md">
+<nav class="hidden lg:flex items-center space-x-md">
 {%- for voce in t.nav %}
-<a class="font-label text-label {% if attiva == loop.index0 %}text-primary font-bold border-b-2 border-primary pb-1{% else %}text-on-surface-variant hover:text-primary transition-colors{% endif %} tracking-wider uppercase" href="{{ voce[1] }}">{{ voce[0] }}</a>
+{%- if voce[2] != 'viaggi' or lang == 'it' or c_e_inglese %}
+<a class="font-label text-label {% if attiva == voce[2] %}text-primary font-bold border-b-2 border-primary pb-1{% else %}text-on-surface-variant hover:text-primary transition-colors{% endif %} tracking-wider uppercase" href="{{ voce[1] }}">{{ voce[0] }}</a>
+{%- endif %}
 {%- endfor %}
 </nav>
-<div class="hidden md:flex items-center space-x-sm">
+<div class="hidden lg:flex items-center space-x-sm">
 <a aria-label="{{ 'Switch to English' if lang == 'it' else 'Passa all’italiano' }}" class="font-label text-label text-on-surface-variant hover:text-primary transition-colors tracking-wider uppercase" href="{{ alt_url }}">
 {{ 'EN' if lang == 'it' else 'IT' }}
 </a>
-<a class="bg-primary text-on-primary px-sm py-xs rounded hover:bg-olive-dark transition-all duration-300 font-label text-label uppercase tracking-wider shadow-sm hover:-translate-y-0.5 hover:shadow-md" href="{{ t.nav[3][1] }}">{{ t.prenota }}</a>
+<a class="bg-primary text-on-primary px-sm py-xs rounded hover:bg-olive-dark transition-all duration-300 font-label text-label uppercase tracking-wider shadow-sm hover:-translate-y-0.5 hover:shadow-md" href="{{ t.contatti_url }}">{{ t.prenota }}</a>
 </div>
-<button aria-controls="mobile-menu" aria-expanded="false" aria-label="{{ t.apri_menu }}" class="md:hidden text-primary p-xs -mr-xs" id="mobile-toggle" type="button">
+<button aria-controls="mobile-menu" aria-expanded="false" aria-label="{{ t.apri_menu }}" class="lg:hidden text-primary p-xs -mr-xs" id="mobile-toggle" type="button">
 <span class="material-symbols-outlined">menu</span>
 </button>
 </div>
-<div class="md:hidden hidden border-t border-light-border bg-base/95 backdrop-blur-md" id="mobile-menu">
+<div class="lg:hidden hidden border-t border-light-border bg-base/95 backdrop-blur-md" id="mobile-menu">
 <nav class="flex flex-col px-sm">
 {%- for voce in t.nav %}
-<a class="font-label text-label {% if attiva == loop.index0 %}text-primary font-bold{% else %}text-on-surface-variant hover:text-primary transition-colors{% endif %} tracking-wider uppercase py-sm border-b border-light-border/50" href="{{ voce[1] }}">{{ voce[0] }}</a>
+{%- if voce[2] != 'viaggi' or lang == 'it' or c_e_inglese %}
+<a class="font-label text-label {% if attiva == voce[2] %}text-primary font-bold{% else %}text-on-surface-variant hover:text-primary transition-colors{% endif %} tracking-wider uppercase py-sm border-b border-light-border/50" href="{{ voce[1] }}">{{ voce[0] }}</a>
+{%- endif %}
 {%- endfor %}
 <a class="font-label text-label text-on-surface-variant tracking-wider uppercase py-sm border-b border-light-border/50" href="{{ alt_url }}">{{ 'English version' if lang == 'it' else 'Versione italiana' }}</a>
-<a class="my-md text-center bg-primary text-on-primary py-sm rounded font-label text-label uppercase tracking-wider" href="{{ t.nav[3][1] }}">{{ t.prenota }}</a>
+<a class="my-md text-center bg-primary text-on-primary py-sm rounded font-label text-label uppercase tracking-wider" href="{{ t.contatti_url }}">{{ t.prenota }}</a>
 </nav>
 </div>
 </header>
@@ -86,7 +95,7 @@
 <p class="font-body text-body text-white max-w-xl">{{ loc.cta_testo }}</p>
 </div>
 <div class="md:col-span-4 flex md:justify-end">
-<a class="inline-flex items-center justify-center gap-xs bg-white text-[#8E5540] px-xl py-sm rounded-full font-label text-label uppercase tracking-wider hover:-translate-y-1 hover:shadow-xl transition-all duration-300" data-umami-event="cta_inizia" href="{{ t.nav[3][1] }}">
+<a class="inline-flex items-center justify-center gap-xs bg-white text-[#8E5540] px-xl py-sm rounded-full font-label text-label uppercase tracking-wider hover:-translate-y-1 hover:shadow-xl transition-all duration-300" data-umami-event="cta_inizia" href="{{ t.contatti_url }}">
 {{ loc.cta_bottone }}
 <span aria-hidden="true" class="material-symbols-outlined icon-sm">arrow_forward</span>
 </a>
@@ -111,7 +120,9 @@
 <div class="flex flex-col gap-xs">
 <span class="font-label text-label uppercase tracking-wider mb-2">{{ t.naviga }}</span>
 {%- for voce in t.nav %}
+{%- if voce[2] != 'viaggi' or lang == 'it' or c_e_inglese %}
 <a class="text-on-primary/80 hover:text-on-primary hover:translate-x-1 transition-transform duration-200" href="{{ voce[1] }}">{{ voce[0] }}</a>
+{%- endif %}
 {%- endfor %}
 </div>
 <div class="flex flex-col gap-xs">
