@@ -5,9 +5,10 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-{# ANTEPRIMA: rimuovere questa riga robots al lancio, insieme a src/robots.txt #}
+{%- if modo_anteprima %}
 <meta content="noindex, nofollow, noarchive, noimageindex" name="robots"/>
-<title>{{ titolo_pagina }} — {{ sito.nome }}</title>
+{%- endif %}
+<title>{{ titolo_seo or titolo_pagina }} — {{ sito.nome }}</title>
 <meta content="{{ descrizione or loc.descrizione_seo }}" name="description"/>
 <link href="{{ sito.url }}{{ page.url }}" rel="canonical"/>
 {%- if lang == 'it' %}
@@ -19,7 +20,7 @@
 <link href="{{ sito.url }}{{ page.url }}" hreflang="en" rel="alternate"/>
 <link href="{{ sito.url }}{{ alt_url }}" hreflang="x-default" rel="alternate"/>
 {%- endif %}
-<meta content="{{ titolo_pagina }} — {{ sito.nome }}" property="og:title"/>
+<meta content="{{ titolo_seo or titolo_pagina }} — {{ sito.nome }}" property="og:title"/>
 <meta content="{{ descrizione or loc.descrizione_seo }}" property="og:description"/>
 <meta content="{{ sito.url }}{{ page.url }}" property="og:url"/>
 <meta content="{{ sito.url }}/assets/img/og-image.png" property="og:image"/>

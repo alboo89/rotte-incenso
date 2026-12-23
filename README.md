@@ -62,7 +62,7 @@ Per pubblicare a mano: tab Actions → «Pubblica il sito» → Run workflow (ra
 oppure `gh workflow run deploy.yml --ref main`.
 
 La build di anteprima si prova in locale con `ANTEPRIMA=1 npm run build`: aggiunge la
-fascia «Anteprima: non ancora pubblicato» e disattiva il modulo contatti.
+fascia «Anteprima: non ancora pubblicato» e il `noindex`, e disattiva il modulo contatti.
 
 Perché funzioni servono, una tantum:
 
@@ -74,18 +74,25 @@ Perché funzioni servono, una tantum:
    Build & deploy → Stop builds): altrimenti ogni push pubblicherebbe in produzione
    per conto suo, consumando crediti.
 
-## Al lancio, da ricordare
+## Privacy e cookie
 
-- Rimuovere le due righe `robots` in `src/_includes/base.njk` e il Disallow in `src/robots.txt`.
-- Sostituire i segnaposto: ritratti (`ritratto-laura.jpg`, `laura-taccuino.jpg`),
-  foto delle destinazioni (dal CMS), numero di telefono e WhatsApp veri.
-- Privacy e Cookie Policy: le pagine ESISTONO (IT+EN, linkate nel footer) e il sito è
-  costruito per non usare cookie né tracker — font self-hosted, nessuna richiesta a
-  terzi al caricamento — quindi NON serve il banner di consenso. Titolare: Laura Atzori
-  (persona fisica, niente P.IVA da esporre finché lavora con ritenuta d'acconto).
-  Resta consigliata una revisione legale del testo prima del lancio. Se in futuro si aggiungono
-  statistiche o marketing, servirà il banner.
-- Favicon e meta Open Graph.
+Privacy e Cookie Policy esistono in IT ed EN, linkate nel footer. Il sito è costruito per
+non usare cookie né tracker — font self-hosted, nessuna richiesta a terzi al
+caricamento — quindi NON serve il banner di consenso. Titolare: Laura Atzori (persona
+fisica, niente P.IVA da esporre finché lavora con ritenuta d'acconto). Resta consigliata
+una revisione legale del testo. Se in futuro si aggiunge marketing, servirà il banner.
+
+## Fotografie
+
+Lo shortcode `foto` (in `.eleventy.js`) riduce in build le foto caricate dal CMS: WebP e
+JPEG a 640, 1200 e 1920 pixel. Se un file manca, la build avvisa e prosegue senza.
+
+```
+{% foto "/assets/img/x.jpg", "descrizione", { classe: "w-full", sizes: "50vw", apertura: true } %}
+```
+
+`sizes` è la larghezza a cui la foto viene mostrata; `apertura: true` va messo solo sulla
+foto in cima alla pagina, perché le altre si caricano scorrendo.
 
 ## Bilingue
 
@@ -108,15 +115,18 @@ attuali sono una prima stesura da rivedere.
 - favicon e apple-touch-icon
 - semantica corretta (h1 unico, landmark), alt sulle immagini, CSS statico leggero
 
-## SEO — da fare al lancio (non automatizzabile da qui)
+- `robots.txt` aperto, con l'indirizzo della sitemap
+- `noindex` solo su `/admin/` e in tutte le pagine dell'anteprima
 
-1. Rimuovere il `noindex` dal layout e il Disallow da `robots.txt`.
-2. Verificare il dominio su Google Search Console e inviare la sitemap.
-3. Compilare descrizioni SEO definitive dal CMS (quelle attuali sono bozze).
-4. Foto reali con alt curati: pesano più di qualsiasi meta tag.
-5. Nel tempo: contenuti. Un sito di 4 pagine si posiziona sul nome del brand,
-   non su "viaggi su misura vietnam" — se la SEO organica diventerà un canale,
-   servirà una sezione di contenuti (il vecchio Journal, reintrodotto con criterio).
+## SEO — Google Search Console
+
+1. Aggiungere una proprietà «Dominio» per `rottedincenso.it` e verificarla con il
+   record TXT nel DNS di Aruba.
+2. Inviare `https://www.rottedincenso.it/sitemap.xml`.
+3. Richiedere l'indicizzazione della Home. Possono servire giorni o settimane.
+
+Nel tempo contano i contenuti: un sito di poche pagine si posiziona sul nome del brand,
+non su «viaggi su misura vietnam».
 
 ## Guida per Laura
 

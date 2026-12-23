@@ -82,10 +82,16 @@ jobs:
         run: |
           test -s _site/index.html || { echo "Build fallita: manca _site/index.html"; exit 1; }
           test -s _site/assets/tailwind.css || { echo "Build fallita: manca il CSS"; exit 1; }
+          # /admin/ ha sempre il noindex: le pagine del sito solo in anteprima.
+          pagine=$(find _site -name '*.html' -not -path '_site/admin/*')
           if [ "$ANTEPRIMA" = "0" ]; then
+            ! grep -l "noindex" $pagine \
+              || { echo "Pagine con noindex dirette in produzione: mi fermo."; exit 1; }
             ! grep -rq "Anteprima: non ancora pubblicato" _site --include='*.html' \
               || { echo "Build di anteprima diretta in produzione: mi fermo."; exit 1; }
           else
+            [ -z "$(grep -L 'noindex' $pagine)" ] \
+              || { echo "Pagine di anteprima senza noindex: mi fermo."; exit 1; }
             grep -q "Anteprima: non ancora pubblicato" _site/index.html \
               || { echo "Manca la fascia di anteprima: mi fermo."; exit 1; }
           fi

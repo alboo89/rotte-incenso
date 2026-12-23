@@ -11,7 +11,10 @@
 {%- set nome = d.data.titolo_en if lang == 'en' and d.data.titolo_en else d.data.titolo %}
 {%- set descr = d.data.descrizione_en if lang == 'en' and d.data.descrizione_en else d.data.descrizione %}
 <div class="group relative h-[320px] rounded-xl overflow-hidden {% if loop.last and loop.length % 3 == 1 %}sm:col-start-2 lg:col-start-2{% endif %}"
-     style="{% if d.data.foto %}background-image: url('{{ d.data.foto }}'); background-size: cover; background-position: center;{% else %}background-color: {{ d.data.colore }};{% endif %}">
+     style="background-color: {{ d.data.colore }};">
+{%- if d.data.foto %}
+{% foto d.data.foto, nome, { classe: "absolute inset-0 w-full h-full object-cover", sizes: "(min-width: 640px) 480px, max(100vw, 480px)" } %}
+{%- endif %}
 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
 {%- if not d.data.foto %}
 <span class="material-symbols-outlined absolute inset-0 flex items-center justify-center text-white/10 pointer-events-none" style="font-size: 120px;">{{ d.data.icona }}</span>

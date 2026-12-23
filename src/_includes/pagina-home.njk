@@ -8,7 +8,7 @@
 </div>
 <div class="md:col-span-6 order-1 md:order-2">
 <div class="relative rounded-xl overflow-hidden shadow-[0_10px_40px_rgba(42,42,40,0.12)] aspect-[4/5] max-h-[560px] mx-auto">
-<img alt="{{ h.hero.foto_alt }}" class="w-full h-full object-cover" src="{{ h.hero.foto }}"/>
+{% foto h.hero.foto, h.hero.foto_alt, { classe: "w-full h-full object-cover", sizes: "(min-width: 768px) 448px, 100vw", apertura: true } %}
 </div>
 </div>
 </div>
@@ -20,7 +20,7 @@
 <div class="flex justify-center">
 <div class="relative inline-block">
 <div class="relative w-64 h-64 md:w-96 md:h-96 rounded-[50%] overflow-hidden border-4 border-white shadow-sm z-10">
-<img alt="{{ h.storia.foto_alt }}" class="w-full h-full object-cover" src="{{ h.storia.foto }}"/>
+{% foto h.storia.foto, h.storia.foto_alt, { classe: "w-full h-full object-cover", sizes: "(min-width: 768px) 384px, 256px" } %}
 </div>
 <div class="absolute inset-0 -m-6 pointer-events-none z-0 rounded-[50%] border border-dashed" style="border-color: rgba(81, 100, 66, 0.30);"></div>
 </div>

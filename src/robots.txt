@@ -1,3 +1,6 @@
-# Bozza di lavoro: rimuovere il Disallow al lancio.
+# /admin/ non va bloccato qui: ha gia' il suo noindex, che Google
+# puo' leggere solo se gli e' permesso aprire la pagina.
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://www.rottedincenso.it/sitemap.xml
