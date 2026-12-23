@@ -326,9 +326,10 @@ def costruisci(g, icone):
            'piace, si recupera.')
     g.sezione('Cosa puoi cambiare da sola', prima=16)
     g.elenco([
-        'tutti i testi delle quattro pagine, in italiano e in inglese',
+        'tutti i testi delle pagine, in italiano e in inglese',
         'le fotografie (caricandole direttamente dal computer)',
         'le destinazioni: aggiungerne di nuove, rimuoverle, cambiarne l’ordine',
+        'i viaggi di gruppo: inserirli, prepararli in bozza, pubblicarli',
         'le domande frequenti: aggiungerle, riscriverle, eliminarle',
         'i tuoi contatti: email, telefono, numero WhatsApp, Instagram',
         'le fasce di budget e le opzioni del modulo di contatto',
@@ -365,6 +366,8 @@ def costruisci(g, icone):
         ('Home', 'tutto il contenuto della pagina iniziale: storia, valori, metodo, FAQ'),
         ('Testo pagina Destinazioni', 'il titolo e la frase in cima alla pagina Destinazioni'),
         ('Destinazioni', 'un elemento per ogni paese'),
+        ('Testo pagina Viaggi di Gruppo', 'il titolo e la frase in cima all’elenco dei viaggi'),
+        ('Viaggi di Gruppo', 'un elemento per ogni viaggio'),
         ('Servizi', 'le tre proposte con i loro prezzi'),
         ('Contatti', 'i testi della pagina e le voci del modulo'),
     ], dopo=24)
@@ -465,7 +468,36 @@ def costruisci(g, icone):
                 '— ma la strada pulita è eliminarla: si può sempre ricreare.',
                 size=9.5, interlinea=14)
 
-    # ---- pagina 6: catalogo icone
+    # ---- pagina 6
+    g.apri('Le partenze in programma', 'Viaggi di Gruppo')
+    g.paragrafo('Ogni viaggio è un elemento della sezione «Viaggi di Gruppo». Puoi '
+                'compilarlo un po’ alla volta: finché «Pubblicato» è spento si vede solo '
+                'nell’anteprima, con la scritta «Bozza».', size=9.5, interlinea=14, dopo=30)
+    g.passi([
+        ('Crea il viaggio',
+         'Apri «Viaggi di Gruppo» e aggiungi un elemento. Titolo, stato e ordine sono '
+         'obbligatori; il resto no: un campo vuoto semplicemente non compare.'),
+        ('Salva e guarda l’anteprima',
+         'Controlla sia la riga nell’elenco sia la pagina del viaggio, anche dal telefono.'),
+        ('Accendi «Pubblicato», salva e clicca «Publish Changes»',
+         'Servono tutti e tre: l’interruttore da solo non manda online il viaggio.'),
+    ])
+    g.sezione('I campi da conoscere', prima=20, dopo=26)
+    g.definizioni([
+        ('Programma disponibile', 'il viaggio ha la sua pagina, con il pulsante «Scopri il viaggio»'),
+        ('In preparazione', 'compare solo nell’elenco, con il pulsante «Avvisami»'),
+        ('Al completo', 'la pagina resta visibile e avvisa che i posti sono finiti'),
+        ('Quota', 'se la lasci vuota compare «Quota su richiesta»'),
+        ('Comprende / Non comprende', 'una voce per riga: puoi incollare un elenco già pronto'),
+        ('Altre sezioni', 'voci che si aprono, per esempio «Cosa portare» o «Documenti»'),
+        ('English version', 'la pagina inglese esce solo con «Title» e «Story» compilati'),
+    ], dopo=24)
+    g.nota('Quando qualcuno clicca «Richiedi informazioni» arriva al modulo contatti con il '
+           'viaggio già indicato: nella mail che ricevi trovi il titolo nell’oggetto.')
+    g.nota('L’anteprima è visibile a chiunque abbia il link: nelle bozze non scrivere dati '
+           'riservati.')
+
+    # ---- pagina 7: catalogo icone
     g.apri('Catalogo', 'Le icone disponibili')
     g.paragrafo('Quando un campo chiede un’icona, la scegli da un elenco a tendina: non serve '
                 'ricordare i nomi. Queste sono tutte quelle a disposizione, con il nome che '
@@ -474,7 +506,7 @@ def costruisci(g, icone):
     g.nota('Se ti serve un’icona che qui non c’è, scrivi ad Alberto: aggiungerla richiede un '
            'intervento tecnico di pochi minuti.')
 
-    # ---- pagina 7
+    # ---- pagina 8
     g.apri('Italiano e inglese', 'Le due lingue')
     g.paragrafo('Il sito esiste in due versioni: quella italiana (rottedincenso.it) e quella '
                 'inglese (rottedincenso.it/en). Sono pagine separate con contenuti separati: '

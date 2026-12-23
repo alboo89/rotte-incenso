@@ -505,6 +505,362 @@ collections:
   - name: ordine
     label: Ordine in griglia
     widget: number
+- name: pagina_viaggi
+  label: Testo pagina Viaggi di Gruppo
+  files:
+  - name: intro_viaggi
+    label: Titolo e introduzione
+    file: src/_data/pagina_viaggi.json
+    fields:
+    - name: it
+      label: Testi in italiano
+      widget: object
+      fields:
+      - name: titolo
+        label: Titolo della pagina
+        widget: string
+      - name: intro
+        label: Frase introduttiva
+        widget: text
+    - name: en
+      label: English texts
+      widget: object
+      fields:
+      - name: titolo
+        label: Page title
+        widget: string
+      - name: intro
+        label: Intro sentence
+        widget: text
+- name: viaggi
+  label: Viaggi di Gruppo
+  label_singular: Viaggio di Gruppo
+  folder: src/viaggi
+  create: true
+  extension: md
+  format: frontmatter
+  identifier_field: titolo
+  slug: '{{titolo | slugify}}'
+  summary: '{{titolo}}'
+  thumbnail: foto
+  fields:
+  - name: pubblicato
+    label: Pubblicato
+    widget: boolean
+    required: false
+    default: false
+    hint: 'Spento: il viaggio si vede solo nell’anteprima. Acceso: esce sul sito con
+      il prossimo «Publish Changes»'
+  - name: stato
+    label: Stato
+    widget: select
+    options:
+    - label: Programma disponibile
+      value: aperto
+    - label: In preparazione
+      value: in_preparazione
+    - label: Al completo
+      value: completo
+    default: in_preparazione
+    hint: '«In preparazione»: compare nell’elenco con il pulsante «Avvisami», senza
+      una pagina sua'
+  - name: ordine
+    label: Ordine nell’elenco
+    widget: number
+    value_type: int
+    default: 1
+    hint: 1 compare per primo
+  - name: titolo
+    label: Titolo
+    widget: string
+    hint: Decide anche l’indirizzo della pagina, che poi non cambia più
+  - name: sottotitolo
+    label: Sottotitolo
+    widget: string
+    required: false
+  - name: foto
+    label: Foto di apertura
+    widget: image
+    required: false
+    hint: 'Meglio orizzontale: occupa tutta la larghezza della pagina'
+  - name: foto_alt
+    label: Descrizione foto (accessibilità)
+    widget: string
+    required: false
+  - name: mappa
+    label: Mappa
+    widget: image
+    required: false
+    hint: Se la lasci vuota, sul sito non compare
+  - name: mappa_alt
+    label: Descrizione mappa (accessibilità)
+    widget: string
+    required: false
+  - name: periodo
+    label: Periodo
+    widget: string
+    required: false
+    hint: 'Testo libero, per esempio: Dal 17 al 27 febbraio 2027'
+  - name: durata
+    label: Durata
+    widget: string
+    required: false
+    hint: 'Per esempio: 11 giorni, 10 notti'
+  - name: gruppo
+    label: Gruppo
+    widget: string
+    required: false
+    hint: 'Per esempio: Da 6 a 10 persone'
+  - name: quota
+    label: Quota
+    widget: string
+    required: false
+    hint: Se la lasci vuota, sul sito compare «Quota su richiesta»
+  - name: anteprima
+    label: Anteprima nell’elenco
+    widget: text
+    required: false
+    hint: Le due frasi che compaiono quando si apre la riga nell’elenco
+  - name: racconto
+    label: Racconto
+    widget: markdown
+    required: false
+    buttons:
+    - bold
+    - italic
+    - link
+    - bulleted-list
+    - numbered-list
+    editor_components: []
+    hint: Compare sotto il titolo «Cosa aspettarti»
+  - name: itinerario
+    label: Itinerario
+    widget: list
+    required: false
+    label_singular: Tappa
+    collapsed: true
+    summary: '{{giorno}} {{titolo}}'
+    fields:
+    - name: giorno
+      label: Giorno
+      widget: string
+      required: false
+      hint: 'Per esempio: Giorno 1, oppure Giorni 2-4'
+    - name: titolo
+      label: Titolo
+      widget: string
+      required: false
+    - name: testo
+      label: Testo
+      widget: markdown
+      required: false
+      buttons:
+      - bold
+      - italic
+      - link
+      - bulleted-list
+      - numbered-list
+      editor_components: []
+    hint: Se lo lasci vuoto, sul sito non compare
+  - name: comprende
+    label: La quota comprende
+    widget: text
+    required: false
+    hint: 'Una voce per riga: puoi incollare un elenco già pronto'
+  - name: non_comprende
+    label: La quota non comprende
+    widget: text
+    required: false
+    hint: Una voce per riga
+  - name: sezioni
+    label: Altre sezioni
+    widget: list
+    required: false
+    label_singular: Sezione
+    collapsed: true
+    summary: '{{titolo}}'
+    fields:
+    - name: titolo
+      label: Titolo
+      widget: string
+    - name: testo
+      label: Testo
+      widget: markdown
+      buttons:
+      - bold
+      - italic
+      - link
+      - bulleted-list
+      - numbered-list
+      editor_components: []
+    hint: Ogni sezione è una voce che si apre in fondo al programma, per esempio «Cosa
+      portare»
+  - name: galleria
+    label: Galleria
+    widget: list
+    required: false
+    label_singular: Foto
+    collapsed: true
+    summary: '{{alt}}'
+    fields:
+    - name: foto
+      label: Foto
+      widget: image
+    - name: alt
+      label: Descrizione foto
+      widget: string
+      required: false
+    - name: alt_en
+      label: Descrizione foto (inglese)
+      widget: string
+      required: false
+    hint: Se lo lasci vuoto, sul sito non compare
+  - name: note_organizzatore
+    label: Organizzatore e condizioni
+    widget: markdown
+    required: false
+    buttons:
+    - bold
+    - italic
+    - link
+    - bulleted-list
+    - numbered-list
+    editor_components: []
+    hint: Se lo lasci vuoto, sul sito non compare
+  - name: en
+    label: English version
+    widget: object
+    required: false
+    collapsed: true
+    fields:
+    - name: titolo
+      label: Title
+      widget: string
+      required: false
+      hint: The English page appears only when Title and Story are both filled in
+    - name: sottotitolo
+      label: Subtitle
+      widget: string
+      required: false
+    - name: periodo
+      label: Dates
+      widget: string
+      required: false
+      hint: 'For example: 17 to 27 February 2027. If empty, the Italian text is shown'
+    - name: durata
+      label: Length
+      widget: string
+      required: false
+      hint: 'For example: 11 days, 10 nights'
+    - name: gruppo
+      label: Group
+      widget: string
+      required: false
+      hint: 'For example: 6 to 10 people'
+    - name: quota
+      label: Price
+      widget: string
+      required: false
+      hint: If empty, the Italian price is shown
+    - name: foto_alt
+      label: Main photo description
+      widget: string
+      required: false
+    - name: anteprima
+      label: Preview in the list
+      widget: text
+      required: false
+      hint: The two sentences shown when the row is opened
+    - name: racconto
+      label: Story
+      widget: markdown
+      required: false
+      buttons:
+      - bold
+      - italic
+      - link
+      - bulleted-list
+      - numbered-list
+      editor_components: []
+      hint: Shown under “What to expect”
+    - name: mappa_alt
+      label: Map description
+      widget: string
+      required: false
+    - name: itinerario
+      label: Itinerary
+      widget: list
+      required: false
+      label_singular: Stop
+      collapsed: true
+      summary: '{{giorno}} {{titolo}}'
+      fields:
+      - name: giorno
+        label: Day
+        widget: string
+        required: false
+        hint: 'For example: Day 1, or Days 2-4'
+      - name: titolo
+        label: Title
+        widget: string
+        required: false
+      - name: testo
+        label: Text
+        widget: markdown
+        required: false
+        buttons:
+        - bold
+        - italic
+        - link
+        - bulleted-list
+        - numbered-list
+        editor_components: []
+      hint: If left empty, it is hidden on the site
+    - name: comprende
+      label: What’s included
+      widget: text
+      required: false
+      hint: One item per line
+    - name: non_comprende
+      label: What’s not included
+      widget: text
+      required: false
+      hint: One item per line
+    - name: sezioni
+      label: Other sections
+      widget: list
+      required: false
+      label_singular: Section
+      collapsed: true
+      summary: '{{titolo}}'
+      fields:
+      - name: titolo
+        label: Title
+        widget: string
+      - name: testo
+        label: Text
+        widget: markdown
+        buttons:
+        - bold
+        - italic
+        - link
+        - bulleted-list
+        - numbered-list
+        editor_components: []
+      hint: Each section is an entry that opens below the programme
+    - name: note_organizzatore
+      label: Organiser and conditions
+      widget: markdown
+      required: false
+      buttons:
+      - bold
+      - italic
+      - link
+      - bulleted-list
+      - numbered-list
+      editor_components: []
+      hint: If left empty, it is hidden on the site
+    hint: 'Facoltativa: la pagina inglese esce solo con Title e Story compilati'
 - name: servizi
   label: Servizi
   files:
@@ -551,6 +907,16 @@ collections:
         widget: string
         required: false
         hint: Se lo lasci vuoto, sul sito non compare
+      - name: link
+        label: 'Pulsante: pagina a cui porta'
+        widget: string
+        required: false
+        hint: 'Per esempio: /viaggi-di-gruppo.html. Il pulsante compare solo se compili
+          entrambi i campi'
+      - name: link_testo
+        label: 'Pulsante: testo'
+        widget: string
+        required: false
   - name: servizi_en
     label: Servizi (English)
     file: src/_data/servizi_en.json
@@ -594,6 +960,16 @@ collections:
         widget: string
         required: false
         hint: If left empty, it is hidden on the site
+      - name: link
+        label: Button link
+        widget: string
+        required: false
+        hint: 'For example: /en/group-trips.html. The button appears only if both
+          fields are filled in'
+      - name: link_testo
+        label: Button text
+        widget: string
+        required: false
 - name: contatti
   label: Contatti
   files:

@@ -2,19 +2,27 @@
 permalink: sitemap.xml
 eleventyExcludeFromCollections: true
 ---
+{%- macro voce(sito_url, url, it, en) %}
+<url>
+<loc>{{ sito_url }}{{ url }}</loc>
+{%- if it and en %}
+<xhtml:link href="{{ sito_url }}{{ it }}" hreflang="it" rel="alternate"/>
+<xhtml:link href="{{ sito_url }}{{ en }}" hreflang="en" rel="alternate"/>
+{%- endif %}
+</url>
+{%- endmacro -%}
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 {%- set coppie = [["/", "/en/"], ["/destinazioni.html", "/en/destinations.html"], ["/servizi.html", "/en/services.html"], ["/contatti.html", "/en/contact.html"]] %}
+{#- L'elenco inglese entra solo quando almeno un viaggio e' tradotto #}
+{%- set coppie = coppie.concat([["/viaggi-di-gruppo.html", "/en/group-trips.html" if collections.viaggiEn.length else ""]]) %}
+{%- for viaggio in collections.viaggiPagine %}
+{%- set it = viaggio | vista("it") %}
+{%- set en = viaggio | vista("en") %}
+{%- set coppie = (coppie.push([it.url, en.url if it.ha_inglese else ""]), coppie) %}
+{%- endfor %}
 {%- for it, en in coppie %}
-<url>
-<loc>{{ sito.url }}{{ it }}</loc>
-<xhtml:link href="{{ sito.url }}{{ it }}" hreflang="it" rel="alternate"/>
-<xhtml:link href="{{ sito.url }}{{ en }}" hreflang="en" rel="alternate"/>
-</url>
-<url>
-<loc>{{ sito.url }}{{ en }}</loc>
-<xhtml:link href="{{ sito.url }}{{ it }}" hreflang="it" rel="alternate"/>
-<xhtml:link href="{{ sito.url }}{{ en }}" hreflang="en" rel="alternate"/>
-</url>
+{{- voce(sito.url, it, it, en) }}
+{%- if en %}{{ voce(sito.url, en, it, en) }}{% endif %}
 {%- endfor %}
 </urlset>
